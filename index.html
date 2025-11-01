@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusQuest Timer - Productivity with Gamification</title>
+    <meta name="description" content="Transform your focus sessions into an engaging quest! Pomodoro timer with gamification, achievements, and statistics.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 18px 50px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Features Section */
+        .features {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9ff;
+            border-radius: 16px;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Screenshots Section */
+        .screenshots {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e9ecff 100%);
+            padding: 80px 20px;
+        }
+
+        .screenshots-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .screenshot-placeholder {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            aspect-ratio: 9/19.5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.2em;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            max-width: 800px;
+            margin: 80px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .price {
+            font-size: 3.5em;
+            color: #667eea;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+
+        .price-features {
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .price-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            list-style: none;
+        }
+
+        .price-features li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2d3748;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-links {
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero p {
+                font-size: 1.1em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>FocusQuest Timer</h1>
+        <p>Transform your focus sessions into an engaging quest!</p>
+        <a href="#" class="cta-button">Download on App Store</a>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">Powerful Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3>Pomodoro Timer</h3>
+                <p>Customizable timer presets (15, 25, 45 min) and unlimited custom durations for perfect focus sessions.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎮</div>
+                <h3>Gamification</h3>
+                <p>Earn XP points, level up, unlock achievements, and maintain daily streaks. Make productivity fun!</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Subjects & Tasks</h3>
+                <p>Organize sessions by subject, track time per topic, and manage your task list efficiently.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Statistics</h3>
+                <p>Detailed analytics with beautiful charts showing your productivity trends and progress over time.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎵</div>
+                <h3>Focus Music</h3>
+                <p>7 ambient sounds including white noise, rain, ocean, forest, café, fireplace, and lo-fi beats.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Customization</h3>
+                <p>Custom themes, accent colors, light/dark mode, and bilingual support (English & Bahasa Malaysia).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots Section -->
+    <section class="screenshots">
+        <h2 class="section-title">See It In Action</h2>
+        <div class="screenshots-grid">
+            <div class="screenshot-placeholder">
+                📱<br>Home Screen
+            </div>
+            <div class="screenshot-placeholder">
+                📱<br>Focus Session
+            </div>
+            <div class="screenshot-placeholder">
+                📱<br>Achievements
+            </div>
+            <div class="screenshot-placeholder">
+                📱<br>Statistics
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing">
+        <h2 class="section-title">Get Started Today</h2>
+        <div class="pricing-card">
+            <h3>Free Forever</h3>
+            <div class="price">FREE</div>
+            <p>All features included. No subscriptions.</p>
+            <ul class="price-features">
+                <li>Unlimited focus sessions</li>
+                <li>All timer presets & custom durations</li>
+                <li>Complete gamification system</li>
+                <li>Subject & task management</li>
+                <li>Detailed statistics & charts</li>
+                <li>7 background music options</li>
+                <li>Achievements & badges</li>
+                <li>Bilingual support</li>
+                <li>No ads (or remove ads with one-time purchase)</li>
+            </ul>
+            <a href="#" class="cta-button">Download Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 FocusQuest Timer by Ashraf Naim. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="support.html">Support</a>
+            <a href="https://github.com/ashrafnaim81/focusquest-timer">GitHub</a>
+        </div>
+        <p style="margin-top: 20px; opacity: 0.7; font-size: 0.9em;">
+            Available on iOS 17.0 and later
+        </p>
+    </footer>
+</body>
+</html>
